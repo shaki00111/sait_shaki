@@ -95,9 +95,9 @@ jobs:
 
               # Fix every candidate in responsive srcset lists, not only the first URL.
               source = re.sub(
-                  r"""(\\bsrcset=["'])(.*?)(["'])""",
+                  r"""(\bsrcset=["'])(.*?)(["'])""",
                   lambda m: m.group(1) + re.sub(
-                      r"(?<![\\w:])/(?!/|sait_shaki/)",
+                      r"(?<![\w:])/(?!/|sait_shaki/)",
                       prefix + "/",
                       m.group(2)
                   ) + m.group(3),
